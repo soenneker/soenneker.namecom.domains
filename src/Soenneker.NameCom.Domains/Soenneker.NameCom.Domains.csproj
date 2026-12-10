@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Extensions.HttpClient" Version="11.0.4261" />
-        <PackageReference Include="Soenneker.NameCom.Client" Version="11.0.681" />
+        <PackageReference Include="Soenneker.Extensions.HttpClient" Version="11.0.4263" />
+        <PackageReference Include="Soenneker.NameCom.Client" Version="11.0.682" />
     </ItemGroup>
 </Project>
