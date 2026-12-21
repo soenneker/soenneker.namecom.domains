@@ -15,6 +15,9 @@ namespace Soenneker.NameCom.Domains;
 /// <inheritdoc cref="INameComDomainsUtil" />
 public class NameComDomainsUtil : INameComDomainsUtil
 {
+    private static readonly ListDomainsRequest _defaultListRequest = new();
+    private static readonly string _defaultListEndpoint = "domains" + _defaultListRequest.ToQueryString(NameComDomainsJsonContext.Default.ListDomainsRequest);
+
     private readonly INameComClientUtil _clientUtil;
 
     public NameComDomainsUtil(INameComClientUtil clientUtil)
@@ -24,7 +27,9 @@ public class NameComDomainsUtil : INameComDomainsUtil
 
     public async ValueTask<ListDomainsResponse?> ListDomains(ListDomainsRequest request, bool test = false, CancellationToken cancellationToken = default)
     {
-        string endpoint = "domains" + request.ToQueryString(NameComDomainsJsonContext.Default.ListDomainsRequest);
+        string endpoint = _defaultListRequest.Equals(request)
+            ? _defaultListEndpoint
+            : "domains" + request.ToQueryString(NameComDomainsJsonContext.Default.ListDomainsRequest);
 
         HttpClient client = await _clientUtil.Get(test, cancellationToken).NoSync();
 
